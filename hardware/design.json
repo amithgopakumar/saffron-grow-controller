@@ -1,0 +1,966 @@
+{
+ "parts": [
+  {
+   "page": "1_Power",
+   "ref": "J1",
+   "lcsc": "C474952",
+   "value": "12V IN",
+   "pins": {
+    "1": "VIN_RAW",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "F1",
+   "lcsc": "C108585",
+   "value": "PTC 5A",
+   "pins": {
+    "1": "VIN_RAW",
+    "2": "V12"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "D1",
+   "lcsc": "C132582",
+   "value": "SMAJ15A",
+   "pins": {
+    "1": "V12",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "D2",
+   "lcsc": "C8678",
+   "value": "SS34",
+   "pins": {
+    "1": "VBUCK_IN",
+    "2": "V12"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "C1",
+   "lcsc": "C15850",
+   "value": "10uF 25V",
+   "pins": {
+    "1": "VBUCK_IN",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "C2",
+   "lcsc": "C15850",
+   "value": "10uF 25V",
+   "pins": {
+    "1": "VBUCK_IN",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "C3",
+   "lcsc": "C1525",
+   "value": "100nF",
+   "pins": {
+    "1": "VBUCK_IN",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "U1",
+   "lcsc": "C191884",
+   "value": "TPS54202",
+   "pins": {
+    "@GND": "GND",
+    "@SW": "SW5",
+    "@VIN": "VBUCK_IN",
+    "@FB": "FB5",
+    "@EN": "VBUCK_IN",
+    "@BOOT": "BOOT5"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "C4",
+   "lcsc": "C1525",
+   "value": "100nF",
+   "pins": {
+    "1": "BOOT5",
+    "2": "SW5"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "L1",
+   "lcsc": "C38117",
+   "value": "10uH",
+   "pins": {
+    "1": "SW5",
+    "2": "5V"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "C5",
+   "lcsc": "C45783",
+   "value": "22uF",
+   "pins": {
+    "1": "5V",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "C6",
+   "lcsc": "C45783",
+   "value": "22uF",
+   "pins": {
+    "1": "5V",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "R1",
+   "lcsc": "C25798",
+   "value": "75k 1%",
+   "pins": {
+    "1": "5V",
+    "2": "FB5"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "R2",
+   "lcsc": "C25744",
+   "value": "10k 1%",
+   "pins": {
+    "1": "FB5",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "D3",
+   "lcsc": "C8598",
+   "value": "B5819W",
+   "pins": {
+    "1": "5V",
+    "2": "VBUS"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "U2",
+   "lcsc": "C6186",
+   "value": "AMS1117-3.3",
+   "pins": {
+    "1": "GND",
+    "2": "3V3",
+    "3": "5V",
+    "4": "3V3"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "C7",
+   "lcsc": "C45783",
+   "value": "22uF",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "C8",
+   "lcsc": "C1525",
+   "value": "100nF",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "R3",
+   "lcsc": "C11702",
+   "value": "1k",
+   "pins": {
+    "1": "3V3",
+    "2": "PWR_LED_A"
+   }
+  },
+  {
+   "page": "1_Power",
+   "ref": "D4",
+   "lcsc": "C2286",
+   "value": "PWR",
+   "pins": {
+    "1": "PWR_LED_A",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "U3",
+   "lcsc": "C2913202",
+   "value": "ESP32-S3-WROOM-1-N16R8",
+   "pins": {
+    "@GND": "GND",
+    "@3V3": "3V3",
+    "@EN": "EN",
+    "@IO0": "BOOT",
+    "@IO4": "DHT_DATA",
+    "@IO5": "DS_DATA",
+    "@IO8": "SDA",
+    "@IO9": "SCL",
+    "@IO10": "IO_HEAT",
+    "@IO11": "IO_FAN",
+    "@IO12": "IO_MIST",
+    "@IO13": "IO_LIGHT",
+    "@IO14": "IO_RLY1",
+    "@IO21": "IO_RLY2",
+    "@IO17": "NEX_TX",
+    "@IO18": "NEX_RX",
+    "@IO38": "SD_CS",
+    "@IO39": "SD_SCK",
+    "@IO40": "SD_MOSI",
+    "@IO41": "SD_MISO",
+    "@IO47": "LED_STAT",
+    "@IO19": "USB_DM",
+    "@IO20": "USB_DP",
+    "@TXD0": "U0TX",
+    "@RXD0": "U0RX",
+    "@IO1": "EXP1",
+    "@IO2": "EXP2",
+    "@IO42": "EXP3",
+    "@IO48": "EXP4"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "C9",
+   "lcsc": "C19702",
+   "value": "10uF",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "C10",
+   "lcsc": "C1525",
+   "value": "100nF",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "C11",
+   "lcsc": "C1525",
+   "value": "100nF",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "R4",
+   "lcsc": "C25744",
+   "value": "10k",
+   "pins": {
+    "1": "3V3",
+    "2": "EN"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "C12",
+   "lcsc": "C52923",
+   "value": "1uF",
+   "pins": {
+    "1": "EN",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "SW1",
+   "lcsc": "C318884",
+   "value": "RESET",
+   "pins": {
+    "1": "EN",
+    "4": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "R5",
+   "lcsc": "C25744",
+   "value": "10k",
+   "pins": {
+    "1": "3V3",
+    "2": "BOOT"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "SW2",
+   "lcsc": "C318884",
+   "value": "BOOT",
+   "pins": {
+    "1": "BOOT",
+    "4": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "R6",
+   "lcsc": "C11702",
+   "value": "1k",
+   "pins": {
+    "1": "LED_STAT",
+    "2": "STAT_LED_A"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "D5",
+   "lcsc": "C12624",
+   "value": "STATUS",
+   "pins": {
+    "1": "GND",
+    "2": "STAT_LED_A"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "J2",
+   "lcsc": "C165948",
+   "value": "USB-C",
+   "pins": {
+    "@VBUS": "VBUS",
+    "@GND": "GND",
+    "@CC1": "CC1",
+    "@CC2": "CC2",
+    "@DP1": "USB_DP",
+    "@DP2": "USB_DP",
+    "@DN1": "USB_DM",
+    "@DN2": "USB_DM",
+    "@EH": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "R7",
+   "lcsc": "C25905",
+   "value": "5.1k",
+   "pins": {
+    "1": "CC1",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "R8",
+   "lcsc": "C25905",
+   "value": "5.1k",
+   "pins": {
+    "1": "CC2",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "U4",
+   "lcsc": "C2827654",
+   "value": "USBLC6-2SC6",
+   "pins": {
+    "1": "USB_DM",
+    "6": "USB_DM",
+    "3": "USB_DP",
+    "4": "USB_DP",
+    "2": "GND",
+    "5": "VBUS"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "J3",
+   "lcsc": "C2937625",
+   "value": "UART0",
+   "pins": {
+    "1": "GND",
+    "2": "U0TX",
+    "3": "U0RX"
+   }
+  },
+  {
+   "page": "2_MCU_USB",
+   "ref": "J4",
+   "lcsc": "C492405",
+   "value": "EXPANSION",
+   "pins": {
+    "1": "3V3",
+    "2": "GND",
+    "3": "EXP1",
+    "4": "EXP2",
+    "5": "EXP3",
+    "6": "EXP4"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "J5",
+   "lcsc": "C2937625",
+   "value": "DHT22",
+   "pins": {
+    "1": "3V3",
+    "2": "DHT_DATA",
+    "3": "GND"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "R9",
+   "lcsc": "C25900",
+   "value": "4.7k",
+   "pins": {
+    "1": "3V3",
+    "2": "DHT_DATA"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "J6",
+   "lcsc": "C2937625",
+   "value": "DS18B20",
+   "pins": {
+    "1": "3V3",
+    "2": "DS_DATA",
+    "3": "GND"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "R10",
+   "lcsc": "C25900",
+   "value": "4.7k",
+   "pins": {
+    "1": "3V3",
+    "2": "DS_DATA"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "J7",
+   "lcsc": "C492404",
+   "value": "BH1750",
+   "pins": {
+    "1": "3V3",
+    "2": "GND",
+    "3": "SCL",
+    "4": "SDA",
+    "5": "GND"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "J8",
+   "lcsc": "C160404",
+   "value": "QWIIC",
+   "pins": {
+    "1": "GND",
+    "2": "3V3",
+    "3": "SDA",
+    "4": "SCL",
+    "5": "GND",
+    "6": "GND"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "R11",
+   "lcsc": "C25900",
+   "value": "4.7k",
+   "pins": {
+    "1": "3V3",
+    "2": "SDA"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "R12",
+   "lcsc": "C25900",
+   "value": "4.7k",
+   "pins": {
+    "1": "3V3",
+    "2": "SCL"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "J9",
+   "lcsc": "C2691448",
+   "value": "NEXTION",
+   "pins": {
+    "1": "5V",
+    "2": "GND",
+    "3": "NEX_RX",
+    "4": "NEX_TX"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "J10",
+   "lcsc": "C91145",
+   "value": "MICRO SD",
+   "pins": {
+    "@VDD": "3V3",
+    "@VSS": "GND",
+    "@CDDAT3": "SD_CS",
+    "@CMD": "SD_MOSI",
+    "@CLK": "SD_SCK",
+    "@DAT0": "SD_MISO",
+    "@DAT1": "SD_D1",
+    "@DAT2": "SD_D2",
+    "@GND": "GND"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "R13",
+   "lcsc": "C25744",
+   "value": "10k",
+   "pins": {
+    "1": "3V3",
+    "2": "SD_CS"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "R14",
+   "lcsc": "C25744",
+   "value": "10k",
+   "pins": {
+    "1": "3V3",
+    "2": "SD_MISO"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "R15",
+   "lcsc": "C25744",
+   "value": "10k",
+   "pins": {
+    "1": "3V3",
+    "2": "SD_D1"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "R16",
+   "lcsc": "C25744",
+   "value": "10k",
+   "pins": {
+    "1": "3V3",
+    "2": "SD_D2"
+   }
+  },
+  {
+   "page": "3_Sensors_Display",
+   "ref": "C13",
+   "lcsc": "C1525",
+   "value": "100nF",
+   "pins": {
+    "1": "3V3",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "Q1",
+   "lcsc": "C20917",
+   "value": "AO3400A",
+   "pins": {
+    "1": "G1",
+    "2": "GND",
+    "3": "OUT1"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R21",
+   "lcsc": "C25076",
+   "value": "100R",
+   "pins": {
+    "1": "IO_HEAT",
+    "2": "G1"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R22",
+   "lcsc": "C25741",
+   "value": "100k",
+   "pins": {
+    "1": "G1",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "D11",
+   "lcsc": "C8678",
+   "value": "SS34",
+   "pins": {
+    "1": "V12",
+    "2": "OUT1"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R31",
+   "lcsc": "C25900",
+   "value": "4.7k",
+   "pins": {
+    "1": "V12",
+    "2": "OUT1_LED_A"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "D21",
+   "lcsc": "C12624",
+   "value": "HEAT",
+   "pins": {
+    "1": "OUT1",
+    "2": "OUT1_LED_A"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "J11",
+   "lcsc": "C474952",
+   "value": "OUT HEAT",
+   "pins": {
+    "1": "V12",
+    "2": "OUT1"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "Q2",
+   "lcsc": "C20917",
+   "value": "AO3400A",
+   "pins": {
+    "1": "G2",
+    "2": "GND",
+    "3": "OUT2"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R23",
+   "lcsc": "C25076",
+   "value": "100R",
+   "pins": {
+    "1": "IO_FAN",
+    "2": "G2"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R24",
+   "lcsc": "C25741",
+   "value": "100k",
+   "pins": {
+    "1": "G2",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "D12",
+   "lcsc": "C8678",
+   "value": "SS34",
+   "pins": {
+    "1": "V12",
+    "2": "OUT2"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R32",
+   "lcsc": "C25900",
+   "value": "4.7k",
+   "pins": {
+    "1": "V12",
+    "2": "OUT2_LED_A"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "D22",
+   "lcsc": "C12624",
+   "value": "FAN",
+   "pins": {
+    "1": "OUT2",
+    "2": "OUT2_LED_A"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "J12",
+   "lcsc": "C474952",
+   "value": "OUT FAN",
+   "pins": {
+    "1": "V12",
+    "2": "OUT2"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "Q3",
+   "lcsc": "C20917",
+   "value": "AO3400A",
+   "pins": {
+    "1": "G3",
+    "2": "GND",
+    "3": "OUT3"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R25",
+   "lcsc": "C25076",
+   "value": "100R",
+   "pins": {
+    "1": "IO_MIST",
+    "2": "G3"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R26",
+   "lcsc": "C25741",
+   "value": "100k",
+   "pins": {
+    "1": "G3",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "D13",
+   "lcsc": "C8678",
+   "value": "SS34",
+   "pins": {
+    "1": "V12",
+    "2": "OUT3"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R33",
+   "lcsc": "C25900",
+   "value": "4.7k",
+   "pins": {
+    "1": "V12",
+    "2": "OUT3_LED_A"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "D23",
+   "lcsc": "C12624",
+   "value": "MIST",
+   "pins": {
+    "1": "OUT3",
+    "2": "OUT3_LED_A"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "J13",
+   "lcsc": "C474952",
+   "value": "OUT MIST",
+   "pins": {
+    "1": "V12",
+    "2": "OUT3"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "Q4",
+   "lcsc": "C20917",
+   "value": "AO3400A",
+   "pins": {
+    "1": "G4",
+    "2": "GND",
+    "3": "OUT4"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R27",
+   "lcsc": "C25076",
+   "value": "100R",
+   "pins": {
+    "1": "IO_LIGHT",
+    "2": "G4"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R28",
+   "lcsc": "C25741",
+   "value": "100k",
+   "pins": {
+    "1": "G4",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "D14",
+   "lcsc": "C8678",
+   "value": "SS34",
+   "pins": {
+    "1": "V12",
+    "2": "OUT4"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R34",
+   "lcsc": "C25900",
+   "value": "4.7k",
+   "pins": {
+    "1": "V12",
+    "2": "OUT4_LED_A"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "D24",
+   "lcsc": "C12624",
+   "value": "LIGHT",
+   "pins": {
+    "1": "OUT4",
+    "2": "OUT4_LED_A"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "J14",
+   "lcsc": "C474952",
+   "value": "OUT LIGHT",
+   "pins": {
+    "1": "V12",
+    "2": "OUT4"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "Q5",
+   "lcsc": "C8545",
+   "value": "2N7002",
+   "pins": {
+    "1": "G5",
+    "2": "GND",
+    "3": "RLY1_IN"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R41",
+   "lcsc": "C25076",
+   "value": "100R",
+   "pins": {
+    "1": "IO_RLY1",
+    "2": "G5"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R42",
+   "lcsc": "C25741",
+   "value": "100k",
+   "pins": {
+    "1": "G5",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "Q6",
+   "lcsc": "C8545",
+   "value": "2N7002",
+   "pins": {
+    "1": "G6",
+    "2": "GND",
+    "3": "RLY2_IN"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R43",
+   "lcsc": "C25076",
+   "value": "100R",
+   "pins": {
+    "1": "IO_RLY2",
+    "2": "G6"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "R44",
+   "lcsc": "C25741",
+   "value": "100k",
+   "pins": {
+    "1": "G6",
+    "2": "GND"
+   }
+  },
+  {
+   "page": "4_Outputs",
+   "ref": "J15",
+   "lcsc": "C2691448",
+   "value": "RELAY MODULE",
+   "pins": {
+    "1": "5V",
+    "2": "GND",
+    "3": "RLY1_IN",
+    "4": "RLY2_IN"
+   }
+  }
+ ],
+ "power": {
+  "60": [
+   "VIN_RAW",
+   "V12",
+   "OUT1",
+   "OUT2",
+   "OUT3",
+   "OUT4"
+  ],
+  "30": [
+   "VBUCK_IN",
+   "SW5",
+   "5V",
+   "3V3",
+   "VBUS"
+  ]
+ }
+}
