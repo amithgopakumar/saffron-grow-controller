@@ -18,7 +18,7 @@ box responds and plans heater, fan and cooler use ten minutes ahead.
 | --- | --- |
 | `firmware/` | Arduino/PlatformIO firmware for the ESP32-S3-WROOM-1-N16R8, plus a PC simulation of the controller |
 | `hardware/fab/` | Gerber zip, BOM, pick-and-place file, 3D STEP model (zipped), PCB PDF, EasyEDA Pro project (`.epro2`) |
-| `hardware/schematic/` | Schematic sheets as SVG and PNG (full sheets and cropped versions) |
+| `hardware/schematic/` | Schematic as a 4-page PDF, with parts moved closer together for reading and the same connections, plus the original EasyEDA sheets as SVG and PNG |
 | `hardware/` | The scripts that generated the board in EasyEDA Pro: netlist, placement, power pre-routing |
 | `docs/images/` | Board renders and screenshots |
 
