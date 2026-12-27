@@ -1,6 +1,6 @@
 # Recommendations for the v2 PCB
 
-Start a new layout. Track widths are from the IPC-2221 formula for outer layers with a 20 °C rise (`calc.py`), sized for
+The layout in `pcb/` follows these points; the last section lists where it differs. Track widths are from the IPC-2221 formula for outer layers with a 20 °C rise (`calc.py`), sized for
 the fuse rather than the load.
 
 ## Stack-up and power copper
@@ -41,3 +41,16 @@ the fuse rather than the load.
   marks in the assembly preview.
 * M3 holes H1 to H4 are joined to ground: keep metal stand-offs away from other nets.
 * Coat the finished board: a grow box is humid. Leave connectors, buttons and the SD socket free.
+
+## How the layout in `pcb/` compares
+
+| Point | On the board |
+| --- | --- |
+| 15 A path, 8.3 mm | J1 to F1: 6.9 mm on both outer layers. F1 to Q7: 11 mm on both. V12 bus: 7.5 mm on top with the same shape on inner layer 2 |
+| Outputs, 3.2 mm | 3.8 mm or more in the load path, on the top layer |
+| 5 V paths, 1 mm or more | 1.4 mm for 5V_IN, 2 mm for VSYS, 1.5 mm for USB power; narrower near the chips and to J15 (0.8 mm) |
+| Drain pads of Q1 to Q4 with vias | **Without vias**: the layers below are kept whole for the ground return. The drain area is the whole output track |
+| ESP32 antenna | At the board edge, not beyond it; 15 mm clear on both sides, on all layers |
+| USB pair | 0.30 mm tracks, 0.20 mm apart, 40 mm long, no vias, over unbroken ground. About 89 Ω by formula for a 0.21 mm layer distance |
+| Terminals at the edge | All six along the bottom edge, 11 to 12 mm from centre to centre. The fuse holders start about 16 mm from the edge, 5 mm behind the terminals |
+| 2 oz copper | Not planned: some gaps are 0.196 mm and EasyEDA's rule for 2 oz is 0.203 mm |

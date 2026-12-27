@@ -6,7 +6,7 @@ Numbers in brackets refer to [ISSUES.md](ISSUES.md). Parts that do the same job 
 
 | Decision | Choice |
 | --- | --- |
-| Output current | 2 to 5 A on some outputs, 11 A for the whole board |
+| Output current | 2 to 5 A on some outputs, 10 A for the whole board |
 | Battery | One LiPo cell keeps the ESP32, display, SD card and sensors running; the 12 V loads and the relay module stop |
 | Heater safety | Terminal for a thermal cut-out in series with the heater |
 | GPIO numbers | Unchanged. IO6 and IO7, free in v1, now measure 12 V and the battery |
@@ -32,6 +32,7 @@ Numbers in brackets refer to [ISSUES.md](ISSUES.md). Parts that do the same job 
 | C9 | 10 µF | 22 µF | 17 |
 | Q1 to Q4 | AO3400A | AON7524 | 2 |
 | D11 to D14 | SS34, 3 A | SS54, 5 A | 2 |
+| D1 | SMAJ15A, Yenji | SMAJ15A, Littelfuse: same rating, maker's datasheet available | |
 | Q5, Q6 | 2N7002 | AO3400A | 14 |
 
 ## Rewired
@@ -62,6 +63,30 @@ Numbers in brackets refer to [ISSUES.md](ISSUES.md). Parts that do the same job 
 | SD card, USB, serial | R52, C30, R29, R30, R51 |
 | Converter feed-forward | C14 |
 | Mounting holes to ground | H1 to H4 |
+
+## Changed while laying out the board
+
+| Item | Before | Now | Reason |
+| --- | --- | --- | --- |
+| Total load | 11 A | **10 A** | Littelfuse rerates the 15 A fuse to about 96 % at 50 °C. With the usual 75 % rule that leaves 10.8 A |
+| D1 | SMAJ15A, Yenji (C132582) | SMAJ15A, Littelfuse (C148216) | The first maker's datasheet could not be found |
+| D6 | BZT52C12, FMS (C213125) | BZT52C12, JSCJ (C43491) | Same |
+
+No connection changed: the netlist is the same as in the first v2 schematic.
+
+## Board layout decisions
+
+| Decision | Choice | Reason |
+| --- | --- | --- |
+| Size, layers | 115 x 90 mm, 4 layers, parts on top only | Room for five fuse holders and six terminals, and one ground layer without cuts |
+| Copper weight | 1 oz outside, 0.5 oz inside | Wide enough at 10 A, and cheaper. For 2 oz some gaps (0.196 mm) are just under EasyEDA's 0.203 mm rule |
+| Arrangement | 12 V along the bottom edge, sensors and ESP32 at the top | Keeps up to 10 A of return current away from the sensors |
+| Power, battery and USB copper | Drawn by hand | Current paths and converter loops decide whether the board works |
+| Other signals | Autorouted, then checked and looked over | They are slow or low current |
+| Inner layer 2 | 3.3 V in the upper half, a copy of the 12 V bus, ground in the rest | Shorter return paths and less heat in the bus |
+| Pads in the ground area | Joined by short spokes (0.6 mm on through-holes) | Can be soldered by hand; J1 has solid copper and 9 vias as well |
+| Test points | 13 bare pads, with names | V12, 5V_BUCK, 5V_IN, VSYS, VBAT, 3V3, 3V3_EXT, 5V_DISP, G1 to G4, GND |
+| Vias in solder pads | Only in the heat pads of Q7 (6) and U5 (5) | Heat has to reach the other layers |
 
 ## Considered and left out
 

@@ -28,17 +28,21 @@ listings and drawings. Links for those are in the BOM file.
 | TECH PUBLIC USBLC6-2SC6 | U4, U9, U10 | link in the BOM | pin drawing, same as ST's |
 | KENTO KT-0603R, KT-0603G | LEDs | links in the BOM | polarity marks |
 | Advanced Monolithic AMS1117 | v1 only | [datasheet](http://www.advanced-monolithic.com/pdf/ds1117.pdf) | why it was replaced |
+| Littelfuse SMAJ15A (C148216) | D1 | link in the BOM | 24.4 V clamp at 16.4 A, polarity |
+| JSCJ BZT52C12 (C43491) | D6 | link in the BOM | 11.4 to 12.7 V, polarity |
+| MDD SS54 (C22452) | D11 to D14 | link in the BOM | 5 A, 40 V, 0.55 V at 5 A, 50 mA leakage at 100 °C |
+| Littelfuse ATOF 0287 | fuses for F1 to F5 | ATOF Blade Fuses, 32 V, at littelfuse.com | 32 V, about 96 % of the rating at 50 °C |
+| Keystone 3557-2 | F1 to F5 | [catalogue page 41](https://www.keyelco.com/userAssets/file/M65p41.pdf) | takes standard ATOF and ATC blades, 30 A, 1.6 mm holes |
+| nSMD020 (C70067) | F6 | [datasheet](https://www.lcsc.com/datasheet/C70067.pdf) | holds 0.2 A at 25 °C and 0.15 A at 50 °C, trips at 0.46 A, 24 V |
 
 ## Not confirmed from the maker's document
 
-Confirm these before ordering.
-
 | Part | Ref | What was used instead |
 | --- | --- | --- |
-| SMAJ15A (C132582) | D1 | Shop listing (24.4 V at 16.4 A), which agrees with Littelfuse's SMAJ15A. Brightking C86819 is an alternative |
-| BZT52C12, FMS (C213125) | D6 | JSCJ's datasheet for the same type: 11.4 to 12.7 V |
-| SS54, MDD (C22452) | D11 to D14 | Shop listing: 5 A, 40 V |
-| nSMD020 (C70067) | F6 | Shop listing: holds 0.2 A, trips at 0.46 A, 24 V |
-| Keystone 3557-2 (C352820) | F1 to F5 | Shop listing: 30 A. Which pads join was read from the EasyEDA footprint |
-| Littelfuse 287 fuses (C142684, C142688) | F1 to F5 | Shop listing: 32 V DC. Derating with heat not found |
-| TF-01A (C91145) | J10 | Maker's drawing for the pins; type of the card-detect switch not stated |
+| TF-01A (C91145) | J10 | Maker's drawing for the pins and holes; type of the card-detect switch not stated |
+| AOS land patterns | Q1 to Q4, Q7 | Pins and package from the datasheets; the separate land-pattern drawings could not be opened |
+
+## Footprints compared with the maker's drawing
+
+U1, U3, U5, U8, L1, L2, J1, J2, J8, J10, J11 to J14, J16, J17 and F1 to F5: pads, holes and pin order agree. The holes for
+F1 to F5 are 1.8 mm where Keystone asks for 1.6 mm, and those of the terminals are larger by a similar amount: looser, but they fit.

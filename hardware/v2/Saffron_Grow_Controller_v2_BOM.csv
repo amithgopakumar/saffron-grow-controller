@@ -7,10 +7,10 @@
 6,2,"C16,C17",4.7uF,0603,SAMSUNG,CL10A475KO8NNNC,C19666,Basic,https://item.szlcsc.com/datasheet/CL10A475KO8NNNC/20375.html,
 7,5,"C19,C23,C24,C28,C30",10uF,0603,SAMSUNG,CL10A106KP8NNNC,C19702,Basic,https://item.szlcsc.com/datasheet/CL10A106KP8NNNC/20411.html,
 8,2,"C20,C21",470uF 25V,"SMD,D10xL10.5mm",Rubycon,25TLV470M10X10.5,C2905295,Extended,https://item.szlcsc.com/datasheet/25TLV470M10X10.5/3173067.html,1 = plus
-9,1,D1,SMAJ15A,SMA(DO-214AC),Yenji Elec,SMAJ15A,C132582,Extended,https://atta.szlcsc.com/upload/public/pdf/source/20180726/C236400_045E05B60F075B360360EE470465B436.pdf,1 = cathode
+9,1,D1,SMAJ15A,DO-214AC(SMA),Littelfuse,SMAJ15A,C148216,Extended,https://item.szlcsc.com/datasheet/SMAJ15A/159549.html,1 = cathode
 10,2,"D4,D8",POWER / CHARGE,0603,KENTO,KT-0603R,C2286,Basic,https://item.szlcsc.com/datasheet/KT-0603R/2659.html,KT-0603R: 1 = anode
 11,6,"D5,D9,D21,D22,D23,D24",STATUS / INPUT OK / HEAT / FAN / MIST / LIGHT,0603,KENTO,KT-0603G,C12624,Extended,https://item.szlcsc.com/datasheet/KT-0603G/13258.html,library symbol: 1 = cathode
-12,1,D6,BZT52C12,SOD-123,FMS,BZT52C12,C213125,Extended,https://item.szlcsc.com/datasheet/BZT52C12/214023.html,1 = cathode; keeps the gate within its limit during a surge
+12,1,D6,BZT52C12,SOD-123,CJ,BZT52C12,C43491,Extended,https://item.szlcsc.com/datasheet/BZT52C12/44482.html,1 = cathode; keeps the gate within its limit during a surge
 13,1,D7,SS34,SMA(DO-214AC),MDD,SS34,C8678,Basic,https://item.szlcsc.com/datasheet/SS34/9178.html,1 = cathode
 14,4,"D11,D12,D13,D14",SS54,SMA(DO-214AC),MDD,SS54,C22452,Basic,https://item.szlcsc.com/datasheet/SS54/23178.html,2 = cathode on this symbol
 15,5,"F1,F2,F3,F4,F5",15A ATO / 7.5A ATO,-,Keystone,3557-2,C352820,Extended,https://item.szlcsc.com/datasheet/3557-2/328627.html,"blade fuse holder; fit a 15 A ATO fuse; blade fuse holder; fit a fuse to suit the load, 7.5 A at most"

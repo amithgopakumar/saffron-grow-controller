@@ -1,6 +1,6 @@
-# Verification of the v2 schematic
+# Verification of the v2 schematic and board
 
-ERC passing is not proof that a circuit works. This page lists what was checked, how, and what was not.
+Passing the rule checks is not proof that a circuit works. This page lists what was checked, how, and what was not.
 
 ## ERC report
 
@@ -38,11 +38,11 @@ no limit to compare with, so the text has to be read.
 | PASS | Buck load, worst case | 1.57 A | 2 A | U5 input limit 1.43 A max + relay module 0.14 A |
 | PASS | L1 peak current at that load | 1.87 A | 4.9 A saturation | ripple 0.60 A at 500 kHz |
 | PASS | L1 in an overload | 3.9 A (U1 limit, max) | 4.9 A saturation | v1 inductor saturated at 1.95 A |
-| PASS | U1 input voltage in a surge | 24.4 V (D1 clamp at 16.4 A) | 30 V absolute | SMAJ15A, Littelfuse data; see OPEN_ITEMS |
-| PASS | Q7 heat at 11 A | 0.56 W, 81 C junction | 150 C | 3.1 mohm max at 10 V gate, x1.5 when hot, 55 C/W |
+| PASS | U1 input voltage in a surge | 24.4 V (D1 clamp at 16.4 A) | 30 V absolute | SMAJ15A, Littelfuse |
+| PASS | Q7 heat at 10 A | 0.46 W, 76 C junction | 150 C | 3.1 mohm max at 10 V gate, x1.5 when hot, 55 C/W |
 | PASS | Q7 gate voltage in a surge | 12.7 V (D6 max) | 20 V | BZT52C12 |
-| PASS | F1 steady load | 11 A | 11.25 A (75 % of 15 A) | usual blade fuse rule; heat derating not confirmed |
-| PASS | J1 current | 11 A | 20 A (UL group B) | KF129-5.08 |
+| PASS | F1 steady load | 10 A | 10.8 A (75 % of 15 A, x0.96 at 50 C) | Littelfuse ATOF 32 V sheet: about 96 % of the rating at 50 C |
+| PASS | J1 current | 10 A | 20 A (UL group B) | KF129-5.08 |
 | PASS | Q1 to Q4 heat, 5 A steady | 0.22 W, 66 C junction | 150 C | AON7524 5.8 mohm max at 2.5 V gate, x1.5 hot, 75 C/W |
 | PASS | Q2 heat, fan 2 A at 25 kHz | 0.57 W, 93 C junction | 150 C | switching edges taken as 1.8 us in total from Qg 22 nC and 100 ohm |
 | PASS | Q1 to Q4 gate drive | 3.3 V | 2.5 V specified point, 12 V limit | RDS(on) is guaranteed at 2.5 V |
@@ -69,6 +69,46 @@ no limit to compare with, so the text has to be read.
 
 27 pass, 5 notes, 0 fail.
 
+## Board
+
+EasyEDA Pro 4.1.140, 27 December 2026. Three separate checks: EasyEDA's own rules, `pcb/check_board.mjs` (works on the copper
+shapes, without EasyEDA's rule check) and `pcb/check_fab.py` (works on the exported files).
+
+| Check | Result |
+| --- | --- |
+| EasyEDA design rule check, 0.178 mm gaps, after filling the copper areas | 0 messages |
+| Pads against `netlist.py` | 480 of 480 pads, 91 nets |
+| Every net is one connected piece of copper; no loose copper | 91 of 91 |
+| Smallest gap between two nets | 0.196 mm (limit 0.178 mm) |
+| Copper to board edge | 0.50 mm (limit 0.3 mm) |
+| Smallest wall between two holes, of 470 | 0.35 mm (limit 0.3 mm) |
+| Antenna area: 48 mm wide, 6.9 mm deep, all four layers | no copper |
+| Exported test netlist (IPC-D-356A) against `netlist.py` | 472 of 472 pins |
+| Drill files | 470 plated holes as on the board, 4 pegs for the USB and SD sockets, no others |
+| Placement list | 147 parts, all on top, positions and rotations as in the layout |
+
+The first run of the second check found USB power passing through a single via, which EasyEDA allows. It now has a 1.5 mm trunk.
+To see whether the check notices faults, 20 changes were made to copies of the board (tracks cut or moved, swapped
+nets, a short, copper at the antenna, holes too close). It reported 19; the last cut had left its net connected.
+
+### Voltage drop in the copper
+
+Solved from the actual shapes on all four layers, for 1 oz outside, 0.5 oz inside and warm copper (75 °C). **Calculated, not
+measured.** Fuses, terminals and MOSFETs are not included.
+
+| Path | Current | Drop |
+| --- | --- | --- |
+| J1 to F1 | 10 A | 6 mV |
+| F1 to Q7 | 10 A | 3 mV |
+| 12 V bus to the farthest fuse, with heater and light on | 5 A of 10 A | 14 mV |
+| Output fuse to its terminal, largest | 5 A | 10 mV |
+| Terminal to its MOSFET, largest | 5 A | 7 mV |
+| Ground, MOSFETs back to J1 | 10 A | 7 mV; busiest via 1.4 A |
+| Charger to 3.3 V regulator and display supply | 1.8 A | 25 mV |
+| USB socket to Q8 | 1.5 A | 57 mV |
+
+Loss in the 12 V copper with 10 A flowing: about 0.4 W, spread over the lower half of the board.
+
 ## Final review checklist
 
 | Item | State |
@@ -81,10 +121,12 @@ no limit to compare with, so the text has to be read.
 | Supply cases: 12 V only, USB only, both, battery only | done on paper |
 | ERC, netlist comparison, open pins explained | done |
 | BOM agrees with the schematic | done, generated from its netlist |
-| Maker's datasheet confirmed for every part | **open: 7 parts**, see DATASHEETS.md |
-| Footprints checked against makers' drawings | **open** |
+| Maker's datasheet confirmed for every part | done, except the card-detect switch in J10 |
+| Footprints checked against makers' drawings | done for the chips, connectors, coils and fuse holders; **open** for the AOS land patterns of Q1 to Q4 and Q7 |
 | Review by a second engineer | **open** |
-| PCB layout and DRC | **open** |
+| PCB layout and DRC | done |
+| Connection, gap and current-path check independent of EasyEDA | done |
+| Part rotation in the board maker's assembly preview | **open** |
 | Prototype built, and heat, switchover and faults measured | **open** |
 | Firmware support for the 12 V and battery sense pins | **open** |
 

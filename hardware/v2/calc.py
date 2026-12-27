@@ -14,13 +14,13 @@ chk('Buck load, worst case', f'{ibuck:.2f} A', '2 A', ibuck < 2, 'U5 input limit
 rip = (12 - vtyp) * vtyp / 12 / (10e-6 * 500e3)
 chk('L1 peak current at that load', f'{ibuck + rip / 2:.2f} A', '4.9 A saturation', ibuck + rip / 2 < 4.9, f'ripple {rip:.2f} A at 500 kHz')
 chk('L1 in an overload', '3.9 A (U1 limit, max)', '4.9 A saturation', 3.9 < 4.9, 'v1 inductor saturated at 1.95 A')
-chk('U1 input voltage in a surge', '24.4 V (D1 clamp at 16.4 A)', '30 V absolute', 24.4 < 30, 'SMAJ15A, Littelfuse data; see OPEN_ITEMS')
+chk('U1 input voltage in a surge', '24.4 V (D1 clamp at 16.4 A)', '30 V absolute', 24.4 < 30, 'SMAJ15A, Littelfuse')
 # input path
-I = 11
-p = I * I * .0031 * 1.5; chk('Q7 heat at 11 A', f'{p:.2f} W, {A + 55 * p:.0f} C junction', '150 C', A + 55 * p < 150, '3.1 mohm max at 10 V gate, x1.5 when hot, 55 C/W')
+I = 10
+p = I * I * .0031 * 1.5; chk('Q7 heat at 10 A', f'{p:.2f} W, {A + 55 * p:.0f} C junction', '150 C', A + 55 * p < 150, '3.1 mohm max at 10 V gate, x1.5 when hot, 55 C/W')
 chk('Q7 gate voltage in a surge', '12.7 V (D6 max)', '20 V', 12.7 < 20, 'BZT52C12')
-chk('F1 steady load', '11 A', '11.25 A (75 % of 15 A)', 11 <= 11.25, 'usual blade fuse rule; heat derating not confirmed')
-chk('J1 current', '11 A', '20 A (UL group B)', 11 < 20, 'KF129-5.08')
+chk('F1 steady load', '10 A', '10.8 A (75 % of 15 A, x0.96 at 50 C)', 10 <= 15 * .75 * .96, 'Littelfuse ATOF 32 V sheet: about 96 % of the rating at 50 C')
+chk('J1 current', '10 A', '20 A (UL group B)', 10 < 20, 'KF129-5.08')
 # outputs
 p = 25 * .0058 * 1.5; chk('Q1 to Q4 heat, 5 A steady', f'{p:.2f} W, {A + 75 * p:.0f} C junction', '150 C', A + 75 * p < 150, 'AON7524 5.8 mohm max at 2.5 V gate, x1.5 hot, 75 C/W')
 p2 = 4 * .0058 * 1.5 + .5 * 12 * 2 * 1.8e-6 * 25e3

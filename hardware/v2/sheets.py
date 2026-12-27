@@ -30,7 +30,7 @@ V(s, 'R17', 480, 900)
 A(s, 'D6', 530, 940, 90)
 s.wire('D6.1', (530, 980)); s.wire('D6.2', (530, 900), (480, 900))
 for ref, x in [('D1', 610), ('C20', 700), ('C21', 790), ('C3', 890)]: V(s, ref, x, 980)
-s.notes(60, 850, ['Fit a 15 A blade fuse in F1. Total load 11 A at most.', 'Q7 blocks a reversed supply; D6 protects its gate.', 'D1 clamps surges near 24 V. Use a 12 V supply only.'])
+s.notes(60, 850, ['Fit a 15 A blade fuse in F1. Total load 10 A at most.', 'Q7 blocks a reversed supply; D6 protects its gate.', 'D1 clamps surges near 24 V. Use a 12 V supply only.'])
 
 s.frame('5 V BUCK CONVERTER (SET TO 5.48 V)', 45, 735, 1010, 370)
 s.pwr('V12', 110, 640); s.wire((110, 640), (110, 620), (355, 620), (355, 570), 'U1.3')
@@ -57,11 +57,11 @@ s.wire((1130, 950), (1290, 950)); V(s, 'C15', 1220, 950); s.port('V12_SENSE', 12
 s.notes(1090, 840, ['12.0 V reads 1.09 V, under the 1.4 V reset limit of the pin.', 'The firmware can tell when the 12 V supply fails.', 'Fit C15 close to the ESP32 pin.'])
 
 s.frame('POWER RAILS', 1075, 735, 535, 370)
-for k, row in enumerate([('RAIL', 'VOLTAGE', 'MOST CURRENT', 'USED BY'), ('V12', '12 V', '11 A', 'all 12 V loads'), ('5V_BUCK', '5.48 V', '1.5 A', 'input select (sheet 2)'),
+for k, row in enumerate([('RAIL', 'VOLTAGE', 'MOST CURRENT', 'USED BY'), ('V12', '12 V', '10 A', 'all 12 V loads'), ('5V_BUCK', '5.48 V', '1.5 A', 'input select (sheet 2)'),
                          ('5V_IN', '4.8 to 5.3 V', '1.5 A', 'charger, relay module'), ('VSYS', '4.4 V or battery', '1.5 A', 'regulator, display boost'), ('3V3', '3.3 V', '0.8 A', 'ESP32, SD card'),
                          ('3V3_EXT', '3.3 V', '0.15 A', 'sensor connectors'), ('5V_DISP', '5.06 V', '0.5 A', 'Nextion display'), ('VBAT', '3.0 to 4.2 V', '1.5 A', 'one LiPo cell')]):
     for x, t in zip((1090, 1170, 1290, 1400), row): s.text(x, 685 - 17 * k, t, 10, bold=k == 0)
-s.notes(1090, 515, ['On battery the ESP32, display, SD card and sensors keep running.', 'The 12 V loads and the relay module stop.', '', 'Outputs: 5 A at most each, 11 A together.',
+s.notes(1090, 515, ['On battery the ESP32, display, SD card and sensors keep running.', 'The 12 V loads and the relay module stop.', '', 'Outputs: 5 A at most each, 10 A together.',
                     'Fan output with 25 kHz PWM: 2 A at most', '(ripple current limit of C20 and C21).'])
 
 # ============================ 2. BATTERY BACKUP ============================

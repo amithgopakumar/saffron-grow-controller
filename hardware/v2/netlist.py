@@ -37,8 +37,8 @@ P('F1', HOLDER, '15A ATO', {1: 'VIN_RAW', 2: 'VIN_RAW', 3: 'VIN_FUSED', 4: 'VIN_
 P('Q7', FET_IN, 'AON6403', {**{k: 'V12' for k in (1, 2, 3)}, 4: 'QRP_G', **{k: 'VIN_FUSED' for k in (5, 6, 7, 8, 9)}},
   'reverse polarity: drain to the supply, source to the board')
 two('R17', R10k, '10k', 'QRP_G', 'GND')
-two('D6', 'C213125', 'BZT52C12', 'V12', 'QRP_G', '1 = cathode; keeps the gate within its limit during a surge')
-two('D1', 'C132582', 'SMAJ15A', 'V12', 'GND', '1 = cathode')
+two('D6', 'C43491', 'BZT52C12', 'V12', 'QRP_G', '1 = cathode; keeps the gate within its limit during a surge')
+two('D1', 'C148216', 'SMAJ15A', 'V12', 'GND', '1 = cathode')
 two('C20', C470u, '470uF 25V', 'V12', 'GND', '1 = plus')
 two('C21', C470u, '470uF 25V', 'V12', 'GND', '1 = plus')
 two('C1', C10u50, '10uF 50V', 'V12', 'GND')

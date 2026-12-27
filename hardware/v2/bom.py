@@ -20,7 +20,7 @@ with open(here / 'Saffron_Grow_Controller_v2_BOM.csv', 'w', newline='', encoding
     for lcsc, refs in sorted(rows.items(), key=lambda x: num(min(x[1], key=num))):
         refs.sort(key=num); q = props[refs[0]]; n += 1
         vals = list(dict.fromkeys(N.PARTS[r]['value'] for r in refs)); value = ' / '.join(vals)
-        maker = re.sub(r'\(.*?\)', '', q.get('Manufacturer') or '') or ('Yenji Elec' if lcsc == 'C132582' else '')
+        maker = re.sub(r'\(.*?\)', '', q.get('Manufacturer') or '')
         notes = '; '.join(dict.fromkeys(N.PARTS[r]['note'] for r in refs if N.PARTS[r]['note']))
         w.writerow([n, len(refs), ','.join(refs), value, q.get('Supplier Footprint') or '', maker, q['Manufacturer Part'], lcsc, (q.get('JLCPCB Part Class') or '').replace(' Part', ''), (q.get('Datasheet') or '').split('?')[0], notes])
     for refs, value, maker, mpn, lcsc in FUSES:
