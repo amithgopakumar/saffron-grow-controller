@@ -12,6 +12,8 @@ class Nextion {
  public:
   void begin(HardwareSerial &port, int rxPin, int txPin, uint32_t baud = 9600);
   void setText(const char *component, const char *text);
+  void setDim(int percent);     // backlight until the next power-up, 0..100
+  void sleep(bool on);
   // Returns true and fills `line` when a full command line has arrived.
   bool poll(String &line);
  private:

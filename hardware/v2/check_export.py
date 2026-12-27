@@ -31,7 +31,8 @@ print(len(got), 'pins compared,', len(groups(want, 'NC')), 'nets')
 module = {p[1]: p[0] for p in json.load(open(here / 'symbols.json'))[N.PARTS['U3']['lcsc']]['pins']}
 use = dict(DHT22='DHT_DATA', DS18B20='DS_DATA', SDA='SDA', SCL='SCL', NEX_TX='NEX_TX', NEX_RX='NEX_RX', HEAT='IO_HEAT', FAN='IO_FAN',
            MIST='IO_MIST', LIGHT='IO_LIGHT', RELAY1='IO_RLY1', RELAY2='IO_RLY2', SD_CS='SD_CS', SD_SCK='SD_SCK', SD_MOSI='SD_MOSI',
-           SD_MISO='SD_MISO', STATUS_LED='LED_STAT', BOOT_BTN='BOOT')
+           SD_MISO='SD_MISO', STATUS_LED='LED_STAT', BOOT_BTN='BOOT',
+           V12_SENSE='V12_SENSE', VBAT_SENSE='VBAT_SENSE')
 cfg = (here / '../../firmware/saffron_controller/config.h').read_text()
 pins = dict(re.findall(r'#define PIN_(\w+)\s+(\d+)', cfg))
 if set(pins) != set(use): bad.append(('firmware pins not covered', sorted(set(pins) ^ set(use))))

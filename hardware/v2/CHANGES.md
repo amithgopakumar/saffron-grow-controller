@@ -92,3 +92,15 @@ No connection changed: the netlist is the same as in the first v2 schematic.
 
 A fuse on USB VBUS, a larger surge diode, a reset supervisor chip and separate test-point parts: the
 calculations gave no need for them. Bare test pads are in [PCB_GUIDE.md](PCB_GUIDE.md).
+
+## Firmware
+
+| Change | Reason |
+| --- | --- |
+| New `power.h` and `power.cpp`; settings under "supply" in `config.h` | Uses the two sense pins [19] |
+| In a power cut: outputs off, learning paused, cut logged and sent | The loads have no supply then, and the model would learn wrong data |
+| Deep sleep at 3.5 V battery | The 3.3 V rail follows the battery down below about 3.6 V |
+| Cooler rests 5 minutes after a cut and after every start, manual setting included | A compressor should not restart at once |
+| `BOARD_REV` setting, 2 by default; `saffron_v1` build for the v1 board | The sense pins are open on v1. That build does no sensing |
+| `aux=on` now stays on (both boards) | Error in the first version: the next control step, up to 10 s later, switched it off again |
+| MQTT replies are no longer cut at 400 characters (both boards) | The longer status might not have fitted |

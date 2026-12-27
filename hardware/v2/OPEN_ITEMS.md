@@ -25,15 +25,16 @@
 5. **Copper heating at 10 A.** Voltage drop and loss are calculated (about 0.4 W in all), not measured.
 6. **Switchover** from 12 V or USB to battery, with Wi-Fi sending and the display at full brightness.
 7. **Battery peak current.** 1.34 A calculated with every load at its peak; U6 may cut off from 1.7 A.
+8. **Power-cut firmware.** Compare V12_SENSE and VBAT_SENSE with a meter, pull the 12 V plug, and run the battery down
+   to the sleep limit and back. So far this is only compiled and tested on a PC.
 
 ## Known limits
 
-* **The v1 firmware runs but does not know about the battery.** In a power cut it keeps commanding the heater, fan and
-  mister, which have no supply, and the learned model takes in wrong data. It should read V12_SENSE (IO6: volts x 11)
-  and VBAT_SENSE (IO7: volts x 3.2), pause learning, and report the cut.
 * **Low battery.** The cell protector only disconnects at about 2.4 V. Below about 3.6 V the 3.3 V rail starts to
-  follow the battery down, and the ESP32 may reset near 3.3 V. The firmware should turn the display off and sleep
-  before that.
+  follow the battery down, and the ESP32 may reset near 3.3 V. The firmware sleeps at 3.5 V, but the display still
+  draws about 15 mA asleep and goes on emptying the battery.
+* **Sense accuracy, worst case by calculation:** 0.3 V at 12 V and 0.08 V on the battery (1 % resistors, ESP32-S3
+  converter within 10 mV). The firmware limits leave room for that.
 * **The controller cannot switch the battery off.** Unplug it for storage.
 * **Sensor supply 3V3_EXT: 0.15 A at most.** F6 holds exactly that at 50 °C, so there is no reserve for more sensors.
 * **A reversed LiPo plug is not protected against.** Check the polarity before plugging in.

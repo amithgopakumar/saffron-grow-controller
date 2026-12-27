@@ -23,7 +23,7 @@ not stored in the project (border fixed, then confirmed by reopening).
 | Check | Result |
 | --- | --- |
 | EasyEDA netlist against `netlist.py` (`check_export.py`) | 472 of 472 pins, 91 nets, no difference |
-| Firmware pins in `config.h` against the ESP32 module pins | 18 of 18 |
+| Firmware pins in `config.h` against the ESP32 module pins | 20 of 20 |
 | Drawing plan against `netlist.py` (`verify.py`) | no difference |
 | Does `verify.py` notice faults? 60 copies with one wire removed, one with 12 V shorted to ground | all 61 noticed |
 
@@ -128,6 +128,6 @@ Loss in the 12 V copper with 10 A flowing: about 0.4 W, spread over the lower ha
 | Connection, gap and current-path check independent of EasyEDA | done |
 | Part rotation in the board maker's assembly preview | **open** |
 | Prototype built, and heat, switchover and faults measured | **open** |
-| Firmware support for the 12 V and battery sense pins | **open** |
+| Firmware support for the 12 V and battery sense pins | written, compiles, 45 PC checks pass; **open** on a real board |
 
 **Not ready for production** until the open items are done.

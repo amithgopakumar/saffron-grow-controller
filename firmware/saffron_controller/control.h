@@ -41,6 +41,11 @@ class ClimateController {
   Outputs step(const Readings &r, const StageProfile &s, int hour, uint32_t now);
   // Called every MODEL_PERIOD_MS: one learning step from the last minute.
   void learn(const Readings &r, uint32_t now);
+  // 12 V lost or back. Without it nothing can heat, cool or wet: step() returns all
+  // outputs off, manual ones too, and learn() waits, so the model takes in no wrong data.
+  void setPower(bool on, uint32_t now);
+  // The cooler has just lost its supply, or may have (at a start): it rests before it runs.
+  void restCooler(uint32_t now);
 
   Overrides over;
   bool modelActive() const { return useModel_; }
@@ -76,4 +81,8 @@ class ClimateController {
   bool knownFan() const { return usedFan_ > 15; }
   bool knownCool() const { return usedCool_ > 15; }
   uint32_t coolChanged_ = 0;
+  bool powered_ = true;
+  bool coolRan_ = false;    // cooler relay in the last step, manual setting included
+  bool resting_ = false;    // cooler stays off, manual setting included, until ...
+  uint32_t restFrom_ = 0;   // ... COOL_REST_MS after this
 };

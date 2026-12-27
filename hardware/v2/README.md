@@ -10,7 +10,8 @@ Corrected and extended version of the v1 board. The v1 files in `hardware/` are 
 
 What v2 adds: 5 A outputs with a fuse each, a LiPo battery that keeps the ESP32, display, SD card and sensors
 running in a power cut, and a terminal for a thermal cut-out in the heater line. The GPIO numbers are the same
-as in v1, so the v1 firmware fits.
+as in v1, plus two that measure the 12 V supply and the battery. The firmware in `firmware/` is built for this board by
+default; what it does in a power cut is in the [main README](../../README.md#power-cuts-v2-board).
 
 | File | Contents |
 | --- | --- |

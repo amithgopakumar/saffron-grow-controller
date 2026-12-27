@@ -1,5 +1,7 @@
 #include "control.h"
 
+static const uint32_t COOL_MIN_ON_MS = 120000UL, COOL_REST_MS = 300000UL;
+
 static float clamp01(float v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 static bool fresh(float v, uint32_t at, uint32_t now) {
   return !isnan(v) && at != 0 && now - at < SENSOR_TIMEOUT_MS;
@@ -117,6 +119,7 @@ Outputs ClimateController::step(const Readings &r, const StageProfile &s, int ho
   float target = day ? s.dayC : s.nightC;
   targetC = target;
   Outputs o;
+  if (!powered_) return o;     // no 12 V: everything off
 
   // light: hold the target lux, so daylight lets the LEDs dim instead of running full
   bool lightPeriod = s.lightHours > 0 && ((hour - LIGHT_ON_HOUR + 24) % 24) < s.lightHours;
@@ -154,7 +157,7 @@ Outputs ClimateController::step(const Readings &r, const StageProfile &s, int ho
   // cooler (compressor) protection: at least 2 minutes on, 5 minutes off before a restart
   if (o.cool != coolOn_) {
     uint32_t since = now - coolChanged_;
-    bool allowed = coolChanged_ == 0 || (coolOn_ ? since >= 120000UL : since >= 300000UL);
+    bool allowed = coolChanged_ == 0 || (coolOn_ ? since >= COOL_MIN_ON_MS : since >= COOL_REST_MS);
     if (allowed) { coolOn_ = o.cool; coolChanged_ = now; }
     else o.cool = coolOn_;
   }
@@ -167,11 +170,35 @@ Outputs ClimateController::step(const Readings &r, const StageProfile &s, int ho
   if (over.light >= 0) o.light = over.light;
   if (over.cool >= 0) o.cool = over.cool > 0.5f;
 
+  // after a power cut the cooler rests even if it is set to on by hand
+  if (resting_ && now - restFrom_ >= COOL_REST_MS) resting_ = false;
+  if (resting_) o.cool = false;
+
   safety(r, now, o);
+  coolRan_ = o.cool;
 
   sumU_[0] += o.heat; sumU_[1] += o.fan; sumU_[2] += o.cool; sumU_[3] += o.light; sumU_[4] += o.mist;
   sumN_++;
   return o;
+}
+
+void ClimateController::restCooler(uint32_t now) {
+  coolOn_ = coolRan_ = false;
+  coolChanged_ = now ? now : 1;      // 0 means "never switched"
+  resting_ = true;
+  restFrom_ = now;
+}
+
+void ClimateController::setPower(bool on, uint32_t now) {
+  if (on == powered_) return;
+  powered_ = on;
+  if (!on && coolRan_) restCooler(now);
+  heatOn_ = mistOn_ = coolWant_ = false;
+  predC_ = NAN;
+  // Drop the unfinished minute, and start the next one from a fresh reading.
+  prevAir_ = prevRh_ = NAN;
+  for (int i = 0; i < 5; i++) sumU_[i] = 0;
+  sumN_ = 0;
 }
 
 void ClimateController::safety(const Readings &r, uint32_t now, Outputs &o) {
@@ -186,6 +213,7 @@ void ClimateController::safety(const Readings &r, uint32_t now, Outputs &o) {
 }
 
 void ClimateController::learn(const Readings &r, uint32_t now) {
+  if (!powered_) return;
   if (sumN_ > 0) for (int i = 0; i < 5; i++) lastU_[i] = sumU_[i] / sumN_;
   for (int i = 0; i < 5; i++) sumU_[i] = 0;
   sumN_ = 0;

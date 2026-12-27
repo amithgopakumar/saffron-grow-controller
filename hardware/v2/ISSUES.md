@@ -25,7 +25,7 @@ Source: `hardware/design.py` and the v1 EasyEDA project, checked against the dat
 | 16 | Medium | SD card pull-up missing | None on CMD/MOSI | The SD guidelines ask for a pull-up on every data line; the card can start in an undefined state | 10 kΩ on CMD, and 10 µF at the socket | R52, C30 |
 | 17 | Medium | ESP32 supply capacitor | 10 µF | Espressif's guidelines ask for 22 µF at the module | 22 µF | C9 |
 | 18 | Medium | A power cut stops everything | No backup supply | Logging and the display stop, and the grower does not learn of the cut | LiPo charger, power path, cell protection, 5 V boost for the display (requested) | U5 to U8 |
-| 19 | Medium | Controller cannot see the supply | Nothing measured | Firmware cannot tell a power cut from a cold box | 12 V and battery sense on two free pins. Firmware support is still to be written | R18, R19, R49, R50 |
+| 19 | Medium | Controller cannot see the supply | Nothing measured | Firmware cannot tell a power cut from a cold box | 12 V and battery sense on two free pins. The firmware now uses both (tested on a PC only) | R18, R19, R49, R50 |
 | 20 | Low | USB and serial series resistors | None | Espressif recommends 22 Ω on the USB lines and 499 Ω on U0TXD | Added | R29, R30, R51 |
 | 21 | Low | Schematic hard to read | Parts joined only by net labels | Signal flow cannot be followed on paper | Redrawn with real wires, blocks, sheet references and notes | none |
 | 22 | Low | SD card detect | Open | The switch type of the TF-01A could not be confirmed | Still open on purpose; the firmware does not use it | none |

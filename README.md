@@ -100,7 +100,9 @@ pio run -t upload
 ```
 
 Copy `saffron_controller/secrets_example.h` to `secrets.h` and fill in Wi-Fi and MQTT if you want them;
-leave `WIFI_SSID` empty to run offline. Pins, timing, safety limits and the stage table are in
+leave `WIFI_SSID` empty to run offline. The default build is for the v2 board. A v1 board needs
+`pio run -e saffron_v1 -t upload`, or `BOARD_REV` set to 1 in `config.h`: its supply sense pins are not connected, so the
+v2 build would see no 12 V and keep every output off. Pins, timing, safety limits and the stage table are in
 `saffron_controller/config.h`.
 
 ### Growth stages
@@ -131,15 +133,36 @@ The stage is kept in flash across restarts.
 * **Safety** overrides both: heater off and fan on above 32 °C, heater on below 2 °C, mister off above 90 % RH.
   With no valid air reading for 60 s the heater, mister and cooler switch off and the fan runs at 30 %.
 
+### Power cuts (v2 board)
+
+The v2 board measures its 12 V supply and its battery, and the firmware acts on both. This part has only been
+compiled and tested on a PC, not on a board.
+
+| Situation | What the firmware does |
+| --- | --- |
+| 12 V under 9 V for 0.3 s | All outputs and relays off, manual settings too. Learning pauses. The display dims, the cut is logged and sent over MQTT. Sensors, display, log and Wi-Fi run on |
+| 12 V back over 10.2 V for 10 s | Control goes on with the settings from before the cut. If the cooler was running, it first rests for 5 minutes. It also rests after every start |
+| Battery under 3.5 V for 30 s | Last log row and MQTT message, then display off and deep sleep. Every 60 s it looks at the supply, and starts again when 12 V is back or the battery is over 3.7 V |
+
+* After a sleep, manual settings are back to automatic and the model learns from the start. Stage and clock are kept.
+* It does not sleep while a computer is connected by USB. If it is already asleep, press RESET.
+* On USB power alone there is no 12 V, so the outputs stay off.
+* Asleep, the display still draws about 15 mA (datasheet), so unplug the battery for storage.
+* Limits and times are in `config.h` under "supply".
+
 ### Interfaces
 
 * **Serial (115200) and MQTT** take the same commands: `stage=0..3`, `stage+`, `stage-`, `auto`,
   `heat|fan|mist|light|cool=0..100|auto`, `aux=on|off`, `time=HH:MM`, `status`.
 * **MQTT** topics: `saffron/<DEVICE_ID>/state` (JSON, every 30 s, retained) and `saffron/<DEVICE_ID>/cmd`.
+  On the v2 board the state also has `power` (`12V`, `backup` or `low`), `v12` and `vbat`. `low` is the last message
+  before the board sleeps.
 * **Nextion**: the firmware writes text components `tStage`, `tAir`, `tRh`, `tTray`, `tLux`, `tOut`, `tMode`,
   `tTime` and `tNet` on page 0. A button can send any command above as text followed by a carriage return,
   for example `prints "stage+",0` then `printh 0D`.
-* **microSD**: one CSV per day (`/log_YYYYMMDD.csv`), one row per minute.
+* **microSD**: one CSV per day (`/log_YYYYMMDD.csv`), one row per minute. The v2 board adds the columns
+  `power`, `v12` and `vbat`, and an extra row when the supply changes.
+* **Status LED**: slow blink is normal, fast blink means no air reading, a short flash every 2 s means no 12 V.
 
 ## Simulation
 
@@ -161,6 +184,26 @@ c++ -std=c++17 -O2 -Itest/shim -Isaffron_controller test/sim_control.cpp saffron
 These are simulation results from a made-up box, not measurements. They show the trade-off the energy
 weight sets: in the dormant stage the model saves energy and holds temperature less tightly, and in the
 flowering stage it holds temperature closer but uses more energy. Run `./sim sweep` to see other weights.
+
+`firmware/test/test_power.cpp` checks the power-cut limits, times and controller reactions (45 checks), then runs the
+same box for four days with power cuts:
+
+```bash
+c++ -std=c++17 -O2 -Itest/shim -Isaffron_controller test/test_power.cpp saffron_controller/control.cpp saffron_controller/power.cpp -o sim && ./sim
+```
+
+| Stage | Cuts per day | Ignoring the cuts | Sensing the cuts |
+| --- | --- | --- | --- |
+| Dormant | 4 of 15 min | 0.47 °C, 756 Wh/day, model used 93 % | 0.48 °C, 741 Wh/day, model used 96 % |
+| Dormant | 4 of 60 min | 0.25 °C, 743 Wh/day, model used 0 % | 0.51 °C, 695 Wh/day, model used 94 % |
+| Dormant | 2 of 180 min | 0.22 °C, 661 Wh/day, model used 0 % | 0.46 °C, 598 Wh/day, model used 90 % |
+| Flowering | 4 of 15 min | 0.29 °C, 2891 Wh/day, model used 100 % | 0.34 °C, 2810 Wh/day, model used 100 % |
+| Flowering | 4 of 60 min | 0.69 °C, 1863 Wh/day, model used 43 % | 0.47 °C, 2517 Wh/day, model used 100 % |
+| Flowering | 2 of 180 min | 0.77 °C, 1490 Wh/day, model used 15 % | 0.38 °C, 2062 Wh/day, model used 100 % |
+
+The temperature error counts only the time with 12 V. A controller that ignores long cuts learns wrong data and drops
+its model. With sensing the model stays in use. That does not always mean a closer temperature: in the dormant stage
+the model again saves energy and holds temperature less tightly than the rules.
 
 ## How the board was made
 

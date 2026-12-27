@@ -2,7 +2,8 @@
 // Reads air temperature and humidity (DHT22), corm tray temperature (DS18B20) and light
 // (BH1750); drives a heater, fan, mister and LED grow light from MOSFET outputs, plus a
 // cooler and a spare load through a relay module. Shows values on a Nextion display,
-// logs to microSD and publishes over MQTT.
+// logs to microSD and publishes over MQTT. On the v2 board it also watches the 12 V supply
+// and the backup battery: see "supply" below. For a v1 board set BOARD_REV to 1 in config.h.
 //
 // Arduino IDE: board "ESP32S3 Dev Module", USB CDC On Boot "Enabled",
 // Flash 16 MB, PSRAM "OPI PSRAM". Or build with PlatformIO (platformio.ini).
@@ -11,6 +12,8 @@
 #include <WiFi.h>
 #include <Preferences.h>
 #include <time.h>
+#include <esp_sleep.h>
+#include <HWCDC.h>
 #include "config.h"
 #if __has_include("secrets.h")
 #include "secrets.h"
@@ -19,6 +22,7 @@
 #endif
 #include "sensors.h"
 #include "control.h"
+#include "power.h"
 #include "nextion.h"
 #include "logger.h"
 #include "mqtt_lite.h"
@@ -36,12 +40,26 @@ Readings rd;
 Outputs out;
 uint8_t stage = DEFAULT_STAGE;
 bool haveLight = false, haveTray = false;
+bool auxOn = false;              // spare relay, as set by command
 uint32_t manualSetAt = 0;
 int manualMinutes = DAY_START_HOUR * 60;   // clock used until NTP time arrives
 String topicState, topicCmd;
 
+const bool HAS_POWER_SENSE = BOARD_REV >= 2;
+PowerMonitor power;
+float v12 = NAN, vbat = NAN;     // measured supply and battery voltage
+RTC_DATA_ATTR int sleepMinutes = -1;     // manual clock when the board went to sleep ...
+RTC_DATA_ATTR time_t sleepAt = 0;        // ... and the chip's own clock, which keeps running
+
 const char *LOG_HEADER =
-  "date,time,uptime_s,stage,air_c,rh,tray_c,lux,target_c,heat,fan,mist,light,cool,mode,pred_c";
+  "date,time,uptime_s,stage,air_c,rh,tray_c,lux,target_c,heat,fan,mist,light,cool,mode,pred_c"
+#if BOARD_REV >= 2
+  ",power,v12,vbat"
+#endif
+  ;
+
+int minutesOfDay();
+String status();
 
 // ---------- outputs ----------
 enum { CH_FAN = 0, CH_LIGHT = 1 };
@@ -70,6 +88,11 @@ void applyOutputs(uint32_t now) {
   digitalWrite(PIN_RELAY2, out.aux ? HIGH : LOW);
 }
 
+void runControl(uint32_t now) {
+  out = ctrl.step(rd, STAGES[stage], minutesOfDay() / 60, now);
+  out.aux = auxOn && (!HAS_POWER_SENSE || power.state() == PowerState::Main);
+}
+
 // ---------- clock ----------
 bool clockSynced() { return time(nullptr) > 1700000000; }
 
@@ -87,8 +110,6 @@ float parseDuty(const String &v) {           // "auto" -> -1, "0".."100" -> 0..1
   float d = v.toFloat() / 100.0f;
   return d < 0 ? 0 : (d > 1 ? 1 : d);
 }
-
-String status();
 
 void setStage(int s) {
   stage = (s + STAGE_COUNT) % STAGE_COUNT;
@@ -108,7 +129,7 @@ String handleCommand(String c) {
   else if (k == "mist") ctrl.over.mist = parseDuty(v);
   else if (k == "light") ctrl.over.light = parseDuty(v);
   else if (k == "cool") ctrl.over.cool = parseDuty(v);
-  else if (k == "aux") out.aux = v == "1" || v == "on";
+  else if (k == "aux") auxOn = v == "1" || v == "on";
   else if (k == "time" && v.length() >= 4) {
     int colon = v.indexOf(':');
     manualMinutes = v.substring(0, colon).toInt() * 60 + v.substring(colon + 1).toInt();
@@ -121,6 +142,14 @@ String handleCommand(String c) {
 
 String num(float v, int d = 1) { return isnan(v) ? String("null") : String(v, d); }
 
+const char *powerName() {
+  switch (power.state()) {
+    case PowerState::Main: return "12V";
+    case PowerState::Backup: return "backup";
+    default: return "low";
+  }
+}
+
 String status() {
   int m = minutesOfDay();
   char t[6]; snprintf(t, sizeof(t), "%02d:%02d", m / 60, m % 60);
@@ -131,11 +160,13 @@ String status() {
          ",\"light\":" + num(out.light * 100, 0) + ",\"cool\":" + (out.cool ? 1 : 0) +
          ",\"mode\":\"" + (ctrl.modelActive() ? "model" : "rules") + "\",\"pred_c\":" + num(ctrl.predictedC()) +
          ",\"model_err_c\":" + num(ctrl.tempError(), 3) + ",\"samples\":" + ctrl.samples() +
-         ",\"time\":\"" + t + (clockSynced() ? "" : "?") + "\",\"sd\":" + (sdlog.ok() ? 1 : 0) + "}";
+         ",\"time\":\"" + t + (clockSynced() ? "" : "?") + "\",\"sd\":" + (sdlog.ok() ? 1 : 0) +
+         (HAS_POWER_SENSE ? String(",\"power\":\"") + powerName() + "\",\"v12\":" + num(v12) + ",\"vbat\":" + num(vbat, 2)
+                          : String()) + "}";
 }
 
 void onMqtt(const String &topic, const String &payload) {
-  mqtt.publish(topicState, handleCommand(payload).substring(0, 400));
+  mqtt.publish(topicState, handleCommand(payload));
 }
 
 // ---------- display ----------
@@ -149,7 +180,17 @@ void updateDisplay() {
   snprintf(b, sizeof(b), "H%d F%d M%d L%d C%d", (int)(out.heat * 100), (int)(out.fan * 100),
            (int)(out.mist * 100), (int)(out.light * 100), out.cool ? 1 : 0);
   nex.setText("tOut", b);
-  nex.setText("tMode", ctrl.modelActive() ? "Model" : "Rules");
+  if (!HAS_POWER_SENSE || power.state() == PowerState::Main) snprintf(b, sizeof(b), "%s", ctrl.modelActive() ? "Model" : "Rules");
+  else if (vbat >= VBAT_NONE_V) snprintf(b, sizeof(b), "Bat %.1fV", vbat);
+  else snprintf(b, sizeof(b), "No 12V");
+  nex.setText("tMode", b);
+#if BOARD_REV >= 2
+  // Brightness follows the supply. Sent three times, as a display that is still waking up may miss it.
+  static PowerState shown = PowerState::Low;
+  static uint8_t repeat = 0;
+  if (power.state() != shown) { shown = power.state(); repeat = 3; }
+  if (repeat) { repeat--; nex.setDim(shown == PowerState::Main ? DISPLAY_DIM_MAIN : DISPLAY_DIM_BACKUP); }
+#endif
   int m = minutesOfDay();
   snprintf(b, sizeof(b), "%02d:%02d%s", m / 60, m % 60, clockSynced() ? "" : "?"); nex.setText("tTime", b);
   nex.setText("tNet", WiFi.status() == WL_CONNECTED ? (mqtt.connected() ? "MQTT" : "WiFi") : "Offline");
@@ -167,6 +208,7 @@ void logRow() {
                num(rd.rh) + "," + num(rd.trayC) + "," + num(rd.lux, 0) + "," + num(ctrl.targetC) + "," +
                num(out.heat, 2) + "," + num(out.fan, 2) + "," + num(out.mist, 2) + "," + num(out.light, 2) + "," +
                (out.cool ? 1 : 0) + "," + (ctrl.modelActive() ? "model" : "rules") + "," + num(ctrl.predictedC());
+  if (HAS_POWER_SENSE) row += String(",") + powerName() + "," + num(v12) + "," + num(vbat, 2);
   String file = clockSynced() ? String("/log_") + date + ".csv" : String("/log_nodate.csv");
   file.replace("-", "");
   sdlog.write(file, LOG_HEADER, row);
@@ -186,6 +228,67 @@ void readSensors(uint32_t now) {
   else if (!haveLight) haveLight = light.begin();   // sensor plugged in later
 }
 
+// ---------- supply (v2 board): what happens in a power cut ----------
+// 12 V lost:   outputs and relays off, learning paused, display dimmed, cut logged and sent.
+//              Sensors, display, log and Wi-Fi keep running from the battery.
+// Battery low: display and Wi-Fi off, deep sleep. The board wakes every SLEEP_CHECK_S
+//              seconds and starts again once 12 V is back or the battery has recovered.
+// 12 V back:   control goes on at once; the cooler first rests if it ran before the cut.
+#if BOARD_REV >= 2
+float readVolts(uint8_t pin, float divider) {
+  uint32_t mv = 0;
+  for (int i = 0; i < 16; i++) mv += analogReadMilliVolts(pin);   // factory-calibrated
+  return mv / 16 / 1000.0f * divider;
+}
+
+void readSupply() {
+  v12 = readVolts(PIN_V12_SENSE, V12_DIVIDER);
+  vbat = readVolts(PIN_VBAT_SENSE, VBAT_DIVIDER);
+}
+
+void sleepNow() {
+  esp_sleep_enable_timer_wakeup(SLEEP_CHECK_S * 1000000ULL);
+  esp_deep_sleep_start();            // a wake-up starts again in setup()
+}
+
+void goToSleep() {
+  Serial.println("battery low: going to sleep");
+  nex.sleep(true);
+  sleepMinutes = minutesOfDay();
+  sleepAt = time(nullptr);
+  delay(300);                        // let the last MQTT message and the display command out
+  if (strlen(WIFI_SSID)) WiFi.disconnect(true);
+  sleepNow();
+}
+
+// First thing at a start. Does not return if the board should stay asleep.
+void beginPower() {
+  analogSetPinAttenuation(PIN_V12_SENSE, ADC_6db);    // 0 to 1.6 V, the more exact range
+  analogSetPinAttenuation(PIN_VBAT_SENSE, ADC_6db);
+  readSupply();
+  esp_reset_reason_t why = esp_reset_reason();
+  if ((why == ESP_RST_DEEPSLEEP || why == ESP_RST_BROWNOUT) && !PowerMonitor::mayStart(v12, vbat)) sleepNow();
+  power.begin(v12);
+}
+
+void checkPower(uint32_t now) {
+  static uint32_t last = 0;
+  if (now - last < POWER_PERIOD_MS) return;
+  last = now;
+  readSupply();
+  PowerState was = power.state(), is = power.update(v12, vbat, HWCDC::isPlugged(), now);
+  if (is == was) return;
+  bool on = is == PowerState::Main;
+  ctrl.setPower(on, now);
+  runControl(now);                   // all off, or running again, without waiting for the next step
+  applyOutputs(now);
+  Serial.printf("supply: %s, 12 V input %.1f V, battery %.2f V\n", powerName(), v12, vbat);
+  logRow();
+  if (strlen(WIFI_SSID)) mqtt.publish(topicState, status(), true);
+  if (is == PowerState::Low) goToSleep();
+}
+#endif
+
 // ---------- boot button: short press = next stage, hold 3 s = all automatic ----------
 void checkButton(uint32_t now) {
   static uint32_t downAt = 0;
@@ -202,6 +305,9 @@ void checkButton(uint32_t now) {
 
 void setup() {
   setupOutputs();                    // everything off before anything else
+#if BOARD_REV >= 2
+  beginPower();
+#endif
   Serial.begin(115200);
   pinMode(PIN_BOOT_BTN, INPUT_PULLUP);
   prefs.begin("saffron", false);
@@ -216,6 +322,12 @@ void setup() {
   sdlog.begin(PIN_SD_SCK, PIN_SD_MISO, PIN_SD_MOSI, PIN_SD_CS);
   ctrl.begin();
   manualSetAt = millis();
+#if BOARD_REV >= 2
+  ctrl.restCooler(millis());         // this start may be the end of a power cut
+  ctrl.setPower(power.state() == PowerState::Main, millis());
+  if (esp_reset_reason() == ESP_RST_DEEPSLEEP && sleepMinutes >= 0)
+    manualMinutes = (sleepMinutes + (time(nullptr) - sleepAt) / 60) % 1440;
+#endif
 
   topicState = String(MQTT_TOPIC_BASE) + "/" + DEVICE_ID + "/state";
   topicCmd = String(MQTT_TOPIC_BASE) + "/" + DEVICE_ID + "/cmd";
@@ -234,10 +346,13 @@ void loop() {
   static String serialLine;
   uint32_t now = millis();
 
+#if BOARD_REV >= 2
+  checkPower(now);
+#endif
   if (now - tSensor >= SENSOR_PERIOD_MS) { tSensor = now; readSensors(now); }
   if (now - tControl >= CONTROL_PERIOD_MS) {
     tControl = now;
-    out = ctrl.step(rd, STAGES[stage], minutesOfDay() / 60, now);
+    runControl(now);
   }
   if (now - tModel >= MODEL_PERIOD_MS) { tModel = now; ctrl.learn(rd, now); }
   if (now - tLog >= LOG_PERIOD_MS) { tLog = now; logRow(); }
@@ -257,8 +372,10 @@ void loop() {
     else if (serialLine.length() < 60) serialLine += c;
   }
 
-  // status LED: slow blink when all is well, fast blink without an air reading
+  // status LED: slow blink when all is well, fast blink without an air reading,
+  // a short flash every 2 s without 12 V
   bool airOk = rd.airAt && now - rd.airAt < SENSOR_TIMEOUT_MS;
-  digitalWrite(PIN_STATUS_LED, (now / (airOk ? 1000 : 150)) % 2);
+  if (HAS_POWER_SENSE && power.state() != PowerState::Main) digitalWrite(PIN_STATUS_LED, now % 2000 < 60);
+  else digitalWrite(PIN_STATUS_LED, (now / (airOk ? 1000 : 150)) % 2);
   delay(5);
 }

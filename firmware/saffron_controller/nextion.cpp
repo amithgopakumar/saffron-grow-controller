@@ -4,6 +4,7 @@ void Nextion::begin(HardwareSerial &port, int rxPin, int txPin, uint32_t baud) {
   port_ = &port;
   port_->begin(baud, SERIAL_8N1, rxPin, txPin);
   end();                      // flush anything half-sent at power-up
+  sleep(false);               // it may still be asleep after a low battery
   port_->print("bkcmd=0");    // no return codes, so only our command lines come back
   end();
   port_->print("page 0");
@@ -20,6 +21,19 @@ void Nextion::setText(const char *component, const char *text) {
   port_->print(".txt=\"");
   for (const char *p = text; *p; p++) if (*p != '"') port_->write(*p);
   port_->print("\"");
+  end();
+}
+
+void Nextion::setDim(int percent) {
+  if (!port_) return;
+  port_->print("dim=");
+  port_->print(percent);
+  end();
+}
+
+void Nextion::sleep(bool on) {
+  if (!port_) return;
+  port_->print(on ? "sleep=1" : "sleep=0");
   end();
 }
 
