@@ -9,6 +9,10 @@ box responds and plans heater, fan and cooler use ten minutes ahead.
 > in a PC simulation (numbers below). The v1 carrier board is designed, routed and DRC-clean in EasyEDA Pro,
 > but it has **not been fabricated or tested yet**. Treat the stage targets as starting points, not a
 > proven growing recipe.
+>
+> **Do not build the v1 board.** A review found that it puts 12 V on the enable pin of the 5 V converter, which is
+> rated for 7 V, along with other faults ([list](hardware/v2/ISSUES.md)). A corrected **v2 schematic** with 5 A outputs,
+> battery backup and a heater cut-out terminal is in [`hardware/v2/`](hardware/v2/README.md). It has no PCB layout yet.
 
 ![PCB, top view](docs/images/pcb_top_3d.png)
 
@@ -20,6 +24,7 @@ box responds and plans heater, fan and cooler use ten minutes ahead.
 | `hardware/fab/` | Gerber zip, BOM, pick-and-place file, 3D STEP model (zipped), PCB PDF, EasyEDA Pro project (`.epro2`) |
 | `hardware/schematic/` | Schematic as a 4-page PDF, with parts moved closer together for reading and the same connections, plus the original EasyEDA sheets as SVG and PNG |
 | `hardware/` | The scripts that generated the board in EasyEDA Pro: netlist, placement, power pre-routing |
+| `hardware/v2/` | Corrected v2 schematic (EasyEDA Pro project and PDF), issue report, change log, checks, parts list |
 | `docs/images/` | Board renders and screenshots |
 
 ## Hardware: carrier board v1
@@ -78,7 +83,7 @@ The schematic uses net labels, one sheet per block: power, MCU and USB, sensors 
 
 ### Ordering the board
 
-The files in `hardware/fab/` are in the format JLCPCB asks for: upload the Gerber zip, and for assembly the
+**Do not order v1 as it is**: see the warning at the top. The files in `hardware/fab/` are in the format JLCPCB asks for: upload the Gerber zip, and for assembly the
 BOM and pick-and-place files (the BOM lists LCSC part numbers). The screw terminals, pin headers, USB-C and
 microSD connector can also be hand-soldered. This board has not been ordered yet, so check the footprints,
 especially J2, J8 and J10, against the parts you buy.

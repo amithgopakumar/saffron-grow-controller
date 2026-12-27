@@ -1,0 +1,57 @@
+﻿No.,Quantity,Designator,Value,Package,Manufacturer,Manufacturer Part,LCSC,JLCPCB class,Datasheet,Notes
+1,2,"C1,C2",10uF 50V,1206,SAMSUNG,CL31A106KBHNNNE,C13585,Basic,https://item.szlcsc.com/datasheet/CL31A106KBHNNNE/14236.html,
+2,10,"C3,C4,C8,C10,C11,C13,C15,C22,C27,C29",100nF 50V / 100nF,0402,SAMSUNG,CL05B104KB54PNC,C307331,Basic,https://item.szlcsc.com/datasheet/CL05B104KB54PNC/291005.html,
+3,7,"C5,C6,C7,C9,C18,C25,C26",22uF 25V / 22uF,0805,SAMSUNG,CL21A226MAQNNNE,C45783,Basic,https://item.szlcsc.com/datasheet/CL21A226MAQNNNE/46786.html,
+4,1,C12,1uF,0402,SAMSUNG,CL05A105KA5NQNC,C52923,Basic,https://item.szlcsc.com/datasheet/CL05A105KA5NQNC/53938.html,
+5,1,C14,100pF C0G,0402,FH,0402CG101J500NT,C1546,Basic,https://item.szlcsc.com/datasheet/0402CG101J500NT/1898.html,"feed-forward, for phase margin with ceramic output capacitors"
+6,2,"C16,C17",4.7uF,0603,SAMSUNG,CL10A475KO8NNNC,C19666,Basic,https://item.szlcsc.com/datasheet/CL10A475KO8NNNC/20375.html,
+7,5,"C19,C23,C24,C28,C30",10uF,0603,SAMSUNG,CL10A106KP8NNNC,C19702,Basic,https://item.szlcsc.com/datasheet/CL10A106KP8NNNC/20411.html,
+8,2,"C20,C21",470uF 25V,"SMD,D10xL10.5mm",Rubycon,25TLV470M10X10.5,C2905295,Extended,https://item.szlcsc.com/datasheet/25TLV470M10X10.5/3173067.html,1 = plus
+9,1,D1,SMAJ15A,SMA(DO-214AC),Yenji Elec,SMAJ15A,C132582,Extended,https://atta.szlcsc.com/upload/public/pdf/source/20180726/C236400_045E05B60F075B360360EE470465B436.pdf,1 = cathode
+10,2,"D4,D8",POWER / CHARGE,0603,KENTO,KT-0603R,C2286,Basic,https://item.szlcsc.com/datasheet/KT-0603R/2659.html,KT-0603R: 1 = anode
+11,6,"D5,D9,D21,D22,D23,D24",STATUS / INPUT OK / HEAT / FAN / MIST / LIGHT,0603,KENTO,KT-0603G,C12624,Extended,https://item.szlcsc.com/datasheet/KT-0603G/13258.html,library symbol: 1 = cathode
+12,1,D6,BZT52C12,SOD-123,FMS,BZT52C12,C213125,Extended,https://item.szlcsc.com/datasheet/BZT52C12/214023.html,1 = cathode; keeps the gate within its limit during a surge
+13,1,D7,SS34,SMA(DO-214AC),MDD,SS34,C8678,Basic,https://item.szlcsc.com/datasheet/SS34/9178.html,1 = cathode
+14,4,"D11,D12,D13,D14",SS54,SMA(DO-214AC),MDD,SS54,C22452,Basic,https://item.szlcsc.com/datasheet/SS54/23178.html,2 = cathode on this symbol
+15,5,"F1,F2,F3,F4,F5",15A ATO / 7.5A ATO,-,Keystone,3557-2,C352820,Extended,https://item.szlcsc.com/datasheet/3557-2/328627.html,"blade fuse holder; fit a 15 A ATO fuse; blade fuse holder; fit a fuse to suit the load, 7.5 A at most"
+16,1,F6,PTC 0.2A,1206,台湾陆海,nSMD020,C70067,Extended,https://item.szlcsc.com/datasheet/nSMD020/71162.html,a shorted sensor cable cannot pull the controller down
+17,1,J1,12V IN,"插件,P=5.08mm",KEFA,KF129-5.08-2P,C475092,Extended,https://item.szlcsc.com/datasheet/KF129-5.08-2P/481588.html,
+18,1,J2,USB-C,SMD,韩国韩荣,TYPE-C-31-M-12,C165948,Extended,https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html,
+19,3,"J3,J5,J6",UART0 / DHT22 / DS18B20,"插件,P=2.54mm",XFCN,PZ254V-11-03P,C2937625,Extended,https://item.szlcsc.com/datasheet/PZ254V-11-03P/3293280.html,
+20,1,J4,EXPANSION,"插件,P=2.54mm",XFCN,PZ254V-11-06P,C492405,Extended,https://item.szlcsc.com/datasheet/PZ254V-11-06P/502961.html,
+21,1,J7,BH1750,"插件,P=2.54mm",XFCN,PZ254V-11-05P,C492404,Extended,https://item.szlcsc.com/datasheet/PZ254V-11-05P/502960.html,GY-302 order; ADDR low = 0x23
+22,1,J8,QWIIC,"SMD,P=1mm,卧贴",JST,SM04B-SRSS-TB(LF)(SN),C160404,Extended,https://item.szlcsc.com/datasheet/SM04B-SRSS-TB(LF)(SN)/171784.html,
+23,2,"J9,J15",NEXTION / RELAY MODULE,"插件,P=2.54mm",XFCN,PZ254V-11-04P,C2691448,Extended,https://item.szlcsc.com/datasheet/PZ254V-11-04P/2801085.html,"same order as the display: GND, RX, TX, +5V; usual module order: GND, IN1, IN2, VCC"
+24,1,J10,TF-01A,SMD,韩国韩荣,TF-01A,C91145,Extended,https://item.szlcsc.com/datasheet/TF-01A/92334.html,
+25,5,"J11,J12,J13,J14,J17",OUT HEAT / OUT FAN / OUT MIST / OUT LIGHT / THERMAL CUT-OUT,"插件,P=5.08mm",KEFA,KF128-5.08-2P-AA,C474952,Extended,https://item.szlcsc.com/datasheet/KF128-5.08-2P-AA/481570.html,
+26,1,J16,LIPO 1S,"弯插,P=2mm",JST,S2B-PH-K-S-GW,C157932,Extended,https://item.szlcsc.com/datasheet/S2B-PH-K-S-GW/169280.html,
+27,1,L1,10uH,"SMD,7x6.6mm",cjiang,FXL0630-100-M,C167223,Extended,https://item.szlcsc.com/datasheet/FXL0630-100-M/178606.html,
+28,1,L2,1uH,"SMD,4.4x4.2mm",cjiang,FXL0420-1R0-M,C167203,Extended,https://item.szlcsc.com/datasheet/FXL0420-1R0-M/178586.html,
+29,4,"Q1,Q2,Q3,Q4",AON7524,DFN-8(3x3),AOS,AON7524,C431195,Extended,https://item.szlcsc.com/datasheet/AON7524/427207.html,
+30,3,"Q5,Q6,Q9",AO3400A,SOT-23,AOS,AO3400A,C20917,Basic,https://item.szlcsc.com/datasheet/AO3400A/21629.html,
+31,1,Q7,AON6403,DFN-8(5x6),AOS,AON6403,C2760089,Extended,https://item.szlcsc.com/datasheet/AON6403/2880370.html,"reverse polarity: drain to the supply, source to the board"
+32,1,Q8,AO3401A,SOT-23,AOS,AO3401A,C15127,Basic,https://item.szlcsc.com/datasheet/AO3401A/15801.html,USB feeds the board only while the 12 V buck is off
+33,1,R1,82k 1%,0402,UNI-ROYAL,0402WGF8202TCE,C4142,Extended,https://item.szlcsc.com/datasheet/0402WGF8202TCE/4549.html,0.596 V x (1 + 82/10) = 5.48 V
+34,11,"R2,R4,R5,R13,R14,R15,R16,R17,R19,R37,R52",10k 1% / 10k,0402,UNI-ROYAL,0402WGF1002TCE,C25744,Basic,https://item.szlcsc.com/datasheet/0402WGF1002TCE/26487.html,12 V reads 1.09 V: analogue pins must stay under 1.4 V (or over 2.0 V) for 5 ms after reset
+35,6,"R3,R6,R20,R38,R39,R46",1k,0402,UNI-ROYAL,0402WGF1001TCE,C11702,Basic,https://item.szlcsc.com/datasheet/0402WGF1001TCE/12256.html,low value so that D7 leakage when hot cannot switch Q8 off or pull EN2 high on USB power
+36,2,"R7,R8",5.1k,0402,UNI-ROYAL,0402WGF5101TCE,C25905,Basic,https://item.szlcsc.com/datasheet/0402WGF5101TCE/26648.html,
+37,8,"R9,R10,R11,R12,R31,R32,R33,R34",4.7k,0402,UNI-ROYAL,0402WGF4701TCE,C25900,Basic,https://item.szlcsc.com/datasheet/0402WGF4701TCE/26643.html,
+38,10,"R18,R22,R24,R26,R28,R40,R42,R44,R48,R50",100k 1% / 100k,0402,UNI-ROYAL,0402WGF1003TCE,C25741,Basic,https://item.szlcsc.com/datasheet/0402WGF1003TCE/26484.html,off while the ESP32 starts
+39,7,"R21,R23,R25,R27,R41,R43,R45",100R,0402,UNI-ROYAL,0402WGF1000TCE,C25076,Basic,https://item.szlcsc.com/datasheet/0402WGF1000TCE/25819.html,
+40,2,"R29,R30",22R,0402,UNI-ROYAL,0402WGF220JTCE,C25092,Basic,https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf,
+41,1,R35,1.2k 1%,0402,UNI-ROYAL,0402WGF1201TCE,C25862,Extended,https://item.szlcsc.com/datasheet/0402WGF1201TCE/26605.html,
+42,1,R36,1.8k 1%,0402,UNI-ROYAL,0402WGF1801TCE,C25871,Extended,https://item.szlcsc.com/datasheet/0402WGF1801TCE/26614.html,
+43,1,R47,750k 1%,0402,UNI-ROYAL,0402WGF7503TCE,C122545,Extended,https://item.szlcsc.com/datasheet/0402WGF7503TCE/123814.html,"5.06 V typical, never under the 4.75 V the display needs"
+44,1,R49,220k 1%,0402,UNI-ROYAL,0402WGF2203TCE,C25767,Extended,https://item.szlcsc.com/datasheet/0402WGF2203TCE/26510.html,"4.2 V reads 1.31 V, under the same 1.4 V limit"
+45,1,R51,499R,0402,UNI-ROYAL,0402WGF4990TCE,C4125,Extended,https://item.szlcsc.com/datasheet/0402WGF4990TCE/4532.html,
+46,2,"SW1,SW2",RESET / BOOT,"SMD-4P,5.1x5.1mm",XKB Connection,TS-1187A-B-A-B,C318884,Basic,https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html,
+47,1,U1,TPS54202DDCR,SOT-23-6,TI,TPS54202DDCR,C191884,Extended,https://www.ti.com/cn/lit/ds/symlink/tps54202.pdf,
+48,1,U2,TLV1117LV33DCYR,SOT-223,TI,TLV1117LV33DCYR,C15578,Extended,https://www.ti.com/cn/lit/ds/symlink/tlv1117lv.pdf,
+49,1,U3,ESP32-S3-WROOM-1-N16R8,"SMD,25.5x18mm",ESPRESSIF,ESP32-S3-WROOM-1-N16R8,C2913202,Extended,https://item.szlcsc.com/datasheet/ESP32-S3-WROOM-1-N16R8/3198300.html,
+50,3,"U4,U9,U10",USBLC6-2SC6,SOT-23-6,TECH PUBLIC,USBLC6-2SC6,C2827654,Extended,https://item.szlcsc.com/datasheet/USBLC6-2SC6/2973336.html,
+51,1,U5,BQ24074RGTR,QFN-16-EP(3x3),TI,BQ24074RGTR,C54313,Extended,https://www.ti.com/cn/lit/ds/symlink/bq24074.pdf,
+52,1,U6,DW01A+G,SOT-23-6,FORTUNE,DW01A+G,C3020699,Extended,,
+53,1,U7,FS8205A,TSSOP-8,FORTUNE,FS8205A,C16052,Extended,https://item.szlcsc.com/datasheet/FS8205A/16734.html,
+54,1,U8,TPS61023DRLR,SOT-563,TI,TPS61023DRLR,C919459,Extended,https://www.ti.com.cn/cn/lit/ds/symlink/tps61023.pdf,
+55,1,for F1,15 A blade fuse (push into F1),ATO blade,Littelfuse,0287015.PXCN,C142684,loose part,,fit by hand; not soldered
+56,4,"for F2,F3,F4,F5",7.5 A blade fuse (push into F2 to F5),ATO blade,Littelfuse,028707.5PXCN,C142688,loose part,,fit by hand; not soldered
